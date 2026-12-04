@@ -1,0 +1,41 @@
+No Title  |POLVER05_0 |1
+#Differentials
+d(FH2) / d(V) = rH2
+FH2(0) = 20 #input molar flow rate
+d(FN2) / d(V) = rN2
+FN2(0) = 20 #input molar flow rate
+d(FNH3) / d(V) = rNH3 
+FNH3(0) = 0
+
+V(0)=0
+V(f)=50 #input volume in L
+
+T = 250
+R = 8.3145
+k0 = 1.096*10^10
+Ea = 46737
+KNH30 = 2.94*10^-4
+ENH3 = 100628
+w = 1.564
+a = 0.64
+Ka1 = -2.691122
+Ka2 = -5.519265*10^-5
+Ka3 = 1.848863*10^-7
+Ka4 = 2001.6
+Ka5 = 2.6899
+
+k = k0*(exp(-Ea/(R*T)))
+KNH3 = KNH30 * (exp(ENH3/(R*T)))
+Ka = Ka1+ 10^(Ka2*T)+10^(Ka3*T^2)+10^(Ka4/T)+10^(Ka5)
+
+rNH3 = k*( (((pN2)*(Ka)^2-(pNH3)^2)/(pH2)^2) / (1+KNH3*pNH3/(pH2^w))^(2*a) ) 
+rN2 = -0.5*rNH3
+rH2 = -1.5*rNH3
+
+#Add in p-drop
+Ptot(0) = 20.025 #atm
+Ptot = pN2+pNH3+pH2
+
+FT = FH2+FN2+FNH3
+#concentrations in terms of partial pressure
+

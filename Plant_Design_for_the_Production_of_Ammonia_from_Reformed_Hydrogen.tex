@@ -1,0 +1,997 @@
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (11pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, 1-inch margins)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=1in,
+  bottom=1in,
+  left=1in,
+  right=1in,
+  headheight=22.5pt,
+  headsep=0.25in,
+  footskip=0.42in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting (Academic Technical Report)
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt plus 1pt}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{rowtint}{HTML}{F8FAFC}
+\definecolor{deficitred}{HTML}{FADBD8}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={small,stretch=1.1},
+  skip=6pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{4pt}%
+  {\footnotesize\setstretch{1.08}\parbox{0.96\textwidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=2em,
+  label=\textbullet,
+  topsep=3pt,
+  itemsep=2pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\textcolor{black!70}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\itshape\textcolor{black!70}{Plant Design for the Production of Ammonia from Reformed Hydrogen}}
+  \fancyhead[R]{\small\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Numbered Section Headings & Table of Contents
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\usepackage{tocloft}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{accentnavy}}
+  {\thesection}{0.65em}{}[\nopagebreak\vspace{2pt}{\color{rulegray}\titlerule[0.5pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{8pt plus 2pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{13pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape\color{black!85}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Table of Contents styling
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cfttoctitlefont}{\normalfont\large\bfseries\color{accentnavy}}
+\renewcommand{\cftaftertoctitle}{\par\nopagebreak\vspace{2pt}{\color{rulegray}\hrule height 0.5pt}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\renewcommand{\cftsecfont}{\normalfont\bfseries\small}
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries\small}
+\renewcommand{\cftsubsecfont}{\normalfont\small}
+\renewcommand{\cftsubsecpagefont}{\normalfont\small}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{2.5pt}
+\setlength{\cftbeforesubsecskip}{0.5pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+% Helper environment for hanging-indent APA references
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \small\setstretch{1.12}%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{5pt plus 1pt}%
+  \everypar{\hangindent=1.8em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Plant Design for the Production of Ammonia from Reformed Hydrogen}
+\author{Jared W. Fleischer}
+\date{June 18, 2020}
+
+\begin{document}
+
+% ==========================================================================
+% FRONT MATTER: TITLE PAGE
+% ==========================================================================
+\pagenumbering{roman}
+\begin{titlepage}
+  \vspace*{0.4in}
+  \begin{center}
+    {\footnotesize\bfseries\scshape\textcolor{accentnavy}{Chemical Engineering Plant Design Technical Report}\par}
+    \vspace{0.18in}
+    {\color{accentnavy}\rule{\textwidth}{1.2pt}\par}
+    \vspace{0.28in}
+
+    {\LARGE\bfseries\color{accentnavy} Plant Design for the Production of\\Ammonia from Reformed Hydrogen\par}
+
+    \vspace{0.26in}
+    {\color{rulegray}\rule{0.45\textwidth}{0.6pt}\par}
+    \vspace{0.28in}
+
+    {\large\bfseries Jared W. Fleischer\par}
+    \vspace{0.12in}
+    {\normalsize
+      Kettering University Department of Chemical Engineering\\[0.14in]
+      June 18, 2020\par}
+  \end{center}
+
+  \vfill
+
+  \noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+  \vspace{0.12in}
+  \noindent{\normalsize\bfseries\color{accentnavy} Author Note}\par
+  \vspace{0.06in}
+  {\small\setstretch{1.15}\noindent This chemical process design report presents the steady-state simulation, equipment sizing, safety evaluation, and techno-economic analysis of a two-stage ethanol-reforming and modular absorbent-enhanced ammonia synthesis facility developed in the Department of Chemical Engineering and Materials Science at Kettering University. Sincere gratitude is extended to Dr. Jonathan E. Wenzel, Associate Professor of Chemical Engineering at Kettering University, for his technical guidance throughout process synthesis and simulation in Aspen Plus V9. Special recognition is also given to Matthew J. Palys, Alon McCormick, E. L. Cussler, and Prodromos Daoutidis, whose research on the modeling and optimal design of absorbent-enhanced ammonia synthesis provided essential design parameters and the conceptual basis for the modular synthesis loop.\par}
+  \vspace*{0.2in}
+\end{titlepage}
+
+% ==========================================================================
+% FRONT MATTER: ABSTRACT & TABLE OF CONTENTS
+% ==========================================================================
+\pagestyle{frontmatter}
+\setcounter{page}{2}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+\noindent This report presents the process design, simulation, and techno-economic evaluation of an integrated two-plant chemical facility producing liquid ammonia from deionized water, corn-derived ethanol, and atmospheric nitrogen. In the upstream hydrogen plant, a $4{:}1+$ molar mixture of water and $98\%$ ethanol is pressurized to $3{,}500\ \mathrm{psi}$, preheated via process-to-process heat integration, brought to $700\,^\circ\mathrm{C}$ in a methane-fired heater, and reacted in a supercritical plug-flow reformer to generate hydrogen, methane, and carbon dioxide. Following effluent heat recovery, water cooling, and flash separation at $50\,^\circ\mathrm{C}$ and $325\ \mathrm{psi}$, two parallel-bed activated-carbon pressure swing adsorbers (PSAs) separate fuel-grade methane (used to fire all plant heaters, with surplus sold) and carbon dioxide (sent to off-site disposal), delivering purified hydrogen ($\ge 98\ \mathrm{mol}\%$). The downstream ammonia plant comprises five parallel modules, each producing $10.4\ \mathrm{metric\ tons/day}$ of ammonia ($99.5\ \mathrm{wt}\%$ purity). Purified hydrogen, air-separated nitrogen, and unreacted recycle gas are compressed to $20.29\ \mathrm{bar}$ ($295\ \mathrm{psi}$), heated to $400\,^\circ\mathrm{C}$, and reacted over a wurtzite-based iron catalyst in a packed-bed reactor ($12.5\%$ single-pass conversion; $92\%$ overall conversion with recycle). Ammonia is selectively separated without cryogenic refrigeration in a parallel PSA packed with $40\ \mathrm{wt}\%\ \mathrm{MgCl_2}$ on silica, pressurized to $200\ \mathrm{psi}$, and condensed with cooling water. Sizing all wetted process equipment in Inconel~625 yields a purchased equipment cost of $\$12{,}684{,}580$, a fixed capital investment of $\$66.838\ \mathrm{million}$, and a total capital investment of $\$78.641\ \mathrm{million}$. At $\$300/\mathrm{ton}$ ammonia and $\$1.33/\mathrm{gal}$ ethanol, annual gross revenue of $\$5{,}246{,}515$ is far outweighed by $\$18{,}804{,}778$ in manufacturing costs and $\$3{,}358{,}896$ in overhead, resulting in an annual net loss of $-\$16{,}917{,}159$. Achieving a minimum $8\%$ rate of return over a 20-year life requires an unrealistic ammonia selling price of $\$1{,}293.12/\mathrm{ton}$ (or $\$498.33/\mathrm{ton}$ even with zero-cost ethanol); consequently, construction of the facility as designed is not recommended.
+
+\vspace{6pt}
+\noindent\textbf{\textit{Keywords:}} ammonia synthesis, ethanol steam reforming, supercritical water, Haber--Bosch process, absorbent-enhanced synthesis, pressure swing adsorption, Inconel 625, techno-economic analysis, Aspen Plus
+
+\clearpage
+{\singlespacing
+\tocloftpagestyle{frontmatter}
+\tableofcontents
+}
+\clearpage
+
+% ==========================================================================
+% MAIN BODY
+% ==========================================================================
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+% ==========================================================================
+% 1. INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+Ammonia ($\mathrm{NH_3}$) is an indispensable commodity chemical across global agriculture and industry, with worldwide production estimated at 176 million tons in 2014 and an annual market value exceeding $\$100\ \mathrm{billion}$. Although household cleaning formulations and smelling salts make use of ammonia's characteristic pungency, such consumer products represent only a small fraction of global demand; approximately $88\%$ of all manufactured ammonia is consumed by the agricultural fertilizer sector. Without synthetic ammonia-based fertilizers to sustain modern crop yields, the global human population is estimated to be two to three billion lower than present levels.
+
+Historically, gaseous ammonia was first isolated by Joseph Priestley in 1774, and early industrial nitrogen fixation relied on reacting atmospheric $\mathrm{N_2}$ with calcium carbide to form calcium cyanamide ($\mathrm{CaCN_2}$), which was subsequently hydrolyzed with water to release ammonia. Because the cyanamide route demanded prohibitive energy inputs, turn-of-the-century research focused on direct catalytic synthesis from elemental $\mathrm{N_2}$ and $\mathrm{H_2}$. Walther Nernst demonstrated ammonia formation over an iron catalyst at elevated pressure and temperature, though the required conditions initially appeared commercially impractical. In 1906, Fritz Haber achieved a viable high-pressure synthesis reaching $6\%$ reactor outlet $\mathrm{NH_3}$ concentration over an osmium catalyst and introduced an unreacted gas recycle loop to overcome low single-pass equilibrium conversion. Following BASF's acquisition of Haber's patents, Carl Bosch and coworkers screened more than 2,500 catalyst formulations and established the promoted iron catalyst that remains the industrial standard of the Haber--Bosch process.
+
+Modern world-scale Haber--Bosch plants exceed $3{,}000\ \mathrm{tons/day}$ of capacity to exploit economies of scale and offset the high capital cost of high-pressure synthesis and refrigeration loops. When downscaled for distributed or renewable production, however, conventional high-pressure Haber--Bosch synthesis suffers severe capital-cost penalties. Reducing synthesis loop pressure lowers vessel and compression costs, but simultaneously diminishes equilibrium single-pass conversion and impedes conventional condensation-based product recovery. To address this trade-off, Palys et al. (2018) investigated absorbent-enhanced ammonia synthesis, pairing a high-activity wurtzite-based iron catalyst at moderate pressure and temperature with a solid halide-salt absorbent bed ($\mathrm{MgCl_2}$ supported on silica). Selective solid-state absorption separates $\mathrm{NH_3}$ from unreacted $\mathrm{N_2}$ and $\mathrm{H_2}$ near $200\,^\circ\mathrm{C}$ using standard cooling water rather than costly mechanical refrigeration, maintaining high overall conversion with recycle at substantially lower operating pressures.
+
+This report evaluates the technical and economic feasibility of coupling upstream hydrogen production via supercritical water--ethanol reforming with five modular $10\ \mathrm{ton/day}$ absorbent-enhanced ammonia synthesis trains ($50\ \mathrm{ton/day}$ nominal plant capacity). Steady-state material and energy balances, unit operation specifications, safety and environmental controls, capital and manufacturing cost estimates, and discounted profitability sensitivity analyses are developed using Aspen Plus V9 and standard chemical engineering costing methods (Peters et al., 2003; Towler \& Sinnott, 2013; Wankat, 2013).
+
+% ==========================================================================
+% 2. PROCESS DESIGN AND MATERIAL BALANCES
+% ==========================================================================
+\section{Process Design and Material Balances}
+
+\subsection{System Overview and Process Flow Diagrams}
+
+The overall ethanol-to-ammonia facility is divided into two adjacent plants: an upstream supercritical ethanol-reforming plant that produces high-purity hydrogen (Figure~\ref{fig:h2_pfd}) and a downstream modular synthesis plant consisting of five identical parallel modules that react hydrogen with air-derived nitrogen to produce liquid ammonia (Figure~\ref{fig:nh3_pfd}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{ammonia_fig01_h2_pfd.png}
+  \caption{Process Flow Diagram for Supercritical Ethanol Reforming to Hydrogen}
+  \label{fig:h2_pfd}
+  \fignote{Deionized water (\texttt{DIWATER}) and $98\%$ ethanol (\texttt{ETHANOL}) are pressurized in \texttt{PUMP1}, preheated against reactor effluent in \texttt{HEATX1}, heated to $700\,^\circ\mathrm{C}$ in fired heater \texttt{OFHEATER}, and reacted in plug-flow reformer \texttt{REFORM}. Cooled effluent (\texttt{HEATX1}, \texttt{HEATX2}) is flashed in \texttt{FLASH1} to reject wastewater (\texttt{WATEROUT}), and vapor (\texttt{HYDROMIX}) undergoes staged compression (\texttt{COMP1}--\texttt{COMP3}) and parallel activated-carbon pressure swing adsorption (\texttt{PSA1} for $\mathrm{CH_4}$ recovery; \texttt{PSA2} for $\mathrm{CO_2}$ removal) to yield purified hydrogen (\texttt{FINALH2}).}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{ammonia_fig02_nh3_pfd.png}
+  \caption{Process Flow Diagram for a Single Modular Ammonia Synthesis Train}
+  \label{fig:nh3_pfd}
+  \fignote{Atmospheric nitrogen (\texttt{N2}) and reformed hydrogen (\texttt{H2}) combine in \texttt{MIX} and merge with unreacted \texttt{RECYCLE} gas in \texttt{MIX2}. The feed is compressed (\texttt{COMPRESS}), heated to $400\,^\circ\mathrm{C}$ (\texttt{HEATER}), and reacted over a wurtzite-based iron catalyst in packed-bed reactor \texttt{PBR}. Reactor effluent (\texttt{NH3MIX}) is cooled in \texttt{HEATX1} and separated in a $\mathrm{MgCl_2/SiO_2}$ pressure swing adsorber (\texttt{PSA}); product ammonia (\texttt{NH3OUT}) is pressurized in \texttt{B3} and condensed in \texttt{HEATX2} to deliver liquid ammonia (\texttt{LIQNH3}).}
+\end{figure}
+
+\FloatBarrier
+\subsection{Hydrogen Production Process}
+
+The upstream plant is specified to deliver at least $12\ \mathrm{metric\ tons/day}$ of hydrogen at a purity of $\ge 98\ \mathrm{mol}\%$ from ethanol and deionized water while minimizing capital and utility expenditures and supplying hydrogen at elevated temperature. Deionized water ($14{,}052\ \mathrm{kg/h}$) and $98\%$ ethanol ($3{,}560\ \mathrm{kg/h}$) are mixed and pressurized in \texttt{PUMP1} to the reforming pressure of $3{,}500\ \mathrm{psi}$. These feed rates maintain a water-to-ethanol molar ratio exceeding $4{:}1$ to suppress coking, solid carbon deposition, and reactor plugging. Downstream of the feed pump, the cold reactant stream enters countercurrent shell-and-tube exchanger \texttt{HEATX1}, recovering sensible heat from the hot reformer effluent to reach $343\,^\circ\mathrm{C}$. An open-flame heater (\texttt{OFHEATER}) then raises the feed to $700\,^\circ\mathrm{C}$ prior to entering the plug-flow reformer (\texttt{REFORM}), where virtually complete conversion of ethanol yields hydrogen, methane, and carbon dioxide.
+
+Hot reformer products are cooled first to $285\,^\circ\mathrm{C}$ in \texttt{HEATX1} and then to $50\,^\circ\mathrm{C}$ in cooling-water exchanger \texttt{HEATX2}. At this point, the multiphase stream contains unreacted water, trace ethanol, carbon dioxide, methane, and hydrogen. Flash separation in \texttt{FLASH1} at $50\,^\circ\mathrm{C}$ and $325\ \mathrm{psi}$ removes liquid water and residual ethanol via the bottoms stream (\texttt{WATEROUT}), which is sufficiently dilute in organics for municipal wastewater discharge. The overhead gas (\texttt{HYDROMIX}) is recompressed in \texttt{COMP1} to $3{,}500\ \mathrm{psi}$ (reaching $223\,^\circ\mathrm{C}$) and routed to the first activated-carbon pressure swing adsorber (\texttt{PSA1}), reducing the methane content below $1\ \mathrm{mol}\%$. Recovered methane fuels all fired heaters across both plants, with surplus methane sold as natural gas equivalent. To compensate for adsorption pressure drop, the gas is recompressed to $3{,}500\ \mathrm{psi}$ in \texttt{COMP2} and purified in \texttt{PSA2} (packed with activated carbon) to reduce $\mathrm{CO_2}$ below $1\ \mathrm{mol}\%$; desorbed $\mathrm{CO_2}$ is transferred to an external disposal contractor. Finally, \texttt{COMP3} brings the purified hydrogen stream (\texttt{FINALH2}) to the required battery-limit delivery pressure of $2{,}900\ \mathrm{psi}$.
+
+Both \texttt{PSA1} and \texttt{PSA2} operate as dual-bed parallel adsorption systems to maintain continuous flow. High-pressure feed enters the active column until the solute mass-transfer wave approaches breakthrough, at which point valving diverts feed to the parallel regenerated bed. Depressurization of the saturated column desorbs the strongly held species ($\mathrm{CH_4}$ or $\mathrm{CO_2}$), aided by a light-product purge sweep before switching back on-stream.
+
+\subsection{Modular Ammonia Synthesis Process}
+
+Downstream ammonia synthesis is distributed across five identical modules, each rated for a nominal capacity of $10\ \mathrm{metric\ tons/day}$. On a per-module steady-state basis, $1.853\ \mathrm{metric\ tons/day}$ of reformed hydrogen entering at $450\,^\circ\mathrm{C}$ is blended with $8.563$--$8.564\ \mathrm{metric\ tons/day}$ of nitrogen supplied at $55\,^\circ\mathrm{C}$ by a commercial air-separation nitrogen generator. Because steady-state reactor throughput relies heavily on internal gas recycle, elevated fresh-feed flush charges are employed briefly during initial plant startup to establish loop inventory rapidly.
+
+Fresh synthesis gas merges with the unreacted recycle stream (containing $\mathrm{N_2}$, $\mathrm{H_2}$, and trace unseparated $\mathrm{NH_3}$), is compressed in \texttt{COMPRESS} to the synthesis loop operating pressure ($20.29\ \mathrm{bar}$, or $\sim 295\ \mathrm{psi}$; noted as $218\ \mathrm{psi}$ minimum reaction threshold prior to loop pressure-drop allowance), and is heated to $400\,^\circ\mathrm{C}$ in a methane-fired heater (\texttt{HEATER}). Synthesis occurs in packed-bed reactor \texttt{PBR} over a wurtzite-based iron catalyst at a single-pass conversion of $12.5\%$ and an overall recycle conversion of $92\%$ (recycle ratio of $12.7$). Reactor effluent is cooled with cooling water in \texttt{HEATX1} and routed to a parallel dual-column PSA packed with $40\ \mathrm{wt}\%\ \mathrm{MgCl_2}$ supported on $60\ \mathrm{wt}\%$ silica. Unadsorbed $\mathrm{N_2}$ and $\mathrm{H_2}$ return to \texttt{MIX2} as the recycle stream, while desorbed ammonia (\texttt{NH3OUT}) is pressurized to $200\ \mathrm{psi}$ in unit \texttt{B3} and condensed against cooling water in \texttt{HEATX2} to exit as ambient-temperature liquid ammonia (\texttt{LIQNH3}).
+
+\subsection{Material Balances}
+
+In compiling overall material balances, cooling-water streams were omitted because cold-side mass flow rates are invariant across each heat exchanger. Startup fuel gas for the ammonia synthesis heaters was similarly excluded because methane byproduct from the upstream reforming train is already available prior to ammonia module ignition. Table~\ref{tab:startup_mb} lists the initial startup gas flush inventory per ammonia module, while Tables~\ref{tab:h2_mb} and~\ref{tab:nh3_mb} summarize the steady-state component mass balances for the hydrogen plant and a single ammonia synthesis module, respectively. Across all five modules, total steady-state production reaches $52.01\ \mathrm{metric\ tons/day}$ of ammonia.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Startup Initial Flush Inventory per Ammonia Synthesis Module}
+  \label{tab:startup_mb}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{18pt}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Component} & \textbf{Initial Flush (metric ton)} \\
+    \midrule
+    Nitrogen ($\mathrm{N_2}$) & 9.3 \\
+    Hydrogen ($\mathrm{H_2}$) & 2.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Steady-State Material Balance for the Hydrogen Production Plant}
+  \label{tab:h2_mb}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{14pt}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Component} & \textbf{Inlet (metric ton/day)} & \textbf{Outlet (metric ton/day)} \\
+    \midrule
+    Ethanol ($\mathrm{C_2H_5OH}$)       & 83.9  & 1.6 \\
+    Water ($\mathrm{H_2O}$)             & 337.9 & 278.7 \\
+    Carbon Dioxide ($\mathrm{CO_2}$)    & 0.0   & 111.6 \\
+    Hydrogen ($\mathrm{H_2}$)           & 0.0   & 13.2 \\
+    Methane ($\mathrm{CH_4}$)           & 0.0   & 16.6 \\
+    \midrule
+    \textbf{Total}                      & \textbf{421.8} & \textbf{421.7} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Minor $0.1\ \mathrm{metric\ ton/day}$ difference between summed inlet and outlet streams reflects component rounding in Aspen Plus V9 stream reports.}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Steady-State Material Balance per Ammonia Synthesis Module}
+  \label{tab:nh3_mb}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{14pt}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Component} & \textbf{Inlet (metric ton/day)} & \textbf{Outlet (metric ton/day)} \\
+    \midrule
+    Ammonia ($\mathrm{NH_3}$)  & 0.000 & 10.402 \\
+    Hydrogen ($\mathrm{H_2}$)  & 1.853 & 0.548 \\
+    Nitrogen ($\mathrm{N_2}$)  & 8.563 & 0.730 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Values correspond to one of five identical parallel modules; plant-wide ammonia output across five modules is $52.01\ \mathrm{metric\ tons/day}$.}
+\end{table}
+
+\FloatBarrier
+
+% ==========================================================================
+% 3. ENERGY BALANCE AND UTILITY REQUIREMENTS
+% ==========================================================================
+\section{Energy Balance and Utility Requirements}
+
+Plant utility requirements fall into three primary categories: electrical power, cooling water, and natural gas (methane fuel). Process-to-process heat exchanger \texttt{HEATX1} in the hydrogen plant transfers sensible heat internally between the reformer effluent and cold feed and therefore incurs zero external utility expenditure.
+
+\subsection{Electrical Power Consumption}
+
+Rotating machinery and air-separation power demands were evaluated at an industrial electricity tariff of $\$0.0663/\mathrm{kWh}$ assuming continuous operation ($8{,}760\ \mathrm{h/yr}$), as summarized in Table~\ref{tab:electricity}. High-pressure feed pumping and three-stage hydrogen recompression dominate electrical demand, accounting for $1{,}111.1\ \mathrm{kW}$ ($89.4\%$) of the $1{,}242.66\ \mathrm{kW}$ tabulated system load.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Electrical Power Requirements and Annual Utility Costs}
+  \label{tab:electricity}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{7pt}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Power Required (kW)} & \textbf{Cost (\$/h)} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    Feed Pump (\texttt{PUMP1}, $\mathrm{H_2}$ plant)               & 263.30 & 17.46 & 152,949.60 \\
+    Compressor 1 (\texttt{COMP1}, $\mathrm{H_2}$ plant)            & 282.60 & 18.74 & 164,162.40 \\
+    Compressor 2 (\texttt{COMP2}, $\mathrm{H_2}$ plant)            & 282.60 & 18.74 & 164,162.40 \\
+    Compressor 3 (\texttt{COMP3}, $\mathrm{H_2}$ plant)            & 282.60 & 18.74 & 164,162.40 \\
+    Nitrogen Generator ($\mathrm{NH_3}$ plant)                     & 100.00 & 6.63  & 58,078.80 \\
+    Recycle Compressor (\texttt{COMPRESS}, $\mathrm{NH_3}$ module) & 31.56  & 2.09  & 18,330.08 \\
+    \midrule
+    \textbf{Total}                                                 & \textbf{1,242.66} & \textbf{82.40} & \textbf{721,845.68} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Cooling Water Duties}
+
+Cooling-water utility charges are directly proportional to the thermal duty rejected to cooling water at $\$0.354/\mathrm{GJ}$ across \texttt{HEATX2} in the hydrogen reforming plant and \texttt{HEATX1} and \texttt{HEATX2} in the ammonia synthesis plant (Table~\ref{tab:cooling_water}). Reformer effluent trim cooling down to $50\,^\circ\mathrm{C}$ accounts for $96.1\%$ of total cooling-water expenditure.
+
+% Note: Corrected original .docx Table 5 caption, which erroneously referenced only Heat Exchanger 2
+% in the hydrogen plant despite tabulating exchangers from both plants.
+\begin{table}[!htbp]
+  \centering
+  \caption{Cooling Water Heat Duties and Annual Utility Costs}
+  \label{tab:cooling_water}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{8pt}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Heat Duty (kW)} & \textbf{Annual Energy (GJ/yr)} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    Heat Exchanger 2 ($\mathrm{H_2}$ plant)     & 6,905.13 & 217,760.17 & 77,087.11 \\
+    Heat Exchanger 1 ($\mathrm{NH_3}$ module)   & 85.41    & 2,693.52   & 953.50 \\
+    Heat Exchanger 2 ($\mathrm{NH_3}$ module)   & 194.08   & 6,120.49   & 2,166.66 \\
+    \midrule
+    \textbf{Total}                              & \textbf{7,184.62} & \textbf{226,574.18} & \textbf{80,207.27} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Fuel Gas Integration and Exothermic Synthesis Duties}
+
+At initial plant startup, external natural gas is required briefly to heat the initial feed ($780\ \mathrm{kmol/h}$ deionized water and $75.852\ \mathrm{kmol/h}$ ethanol) until methane generation in the reformer reaches steady state. Once steady-state operation is established, the $688.49\ \mathrm{kg/h}$ of purified methane recovered from \texttt{PSA1} supplies $9{,}581.46\ \mathrm{kW}$ of lower-heating-value thermal power—exceeding the combined $8{,}966.76\ \mathrm{kW}$ firing duty of the hydrogen reformer heater ($8{,}914.56\ \mathrm{kW}$) and all five ammonia module heaters ($5 \times 10.44 = 52.20\ \mathrm{kW}$). Selling the remaining $614.70\ \mathrm{kW}$ of surplus methane at the market natural-gas price ($\$5.04/\mathrm{Mcf}$) eliminates steady-state fuel cost and generates $\$79{,}544.92/\mathrm{yr}$ in byproduct revenue (Table~\ref{tab:fuel_gas}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Fired Heater Thermal Duties and Surplus Methane Byproduct Credit}
+  \label{tab:fuel_gas}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{5.5pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Duty (kW)} & \textbf{$\mathrm{CH_4}$ Flow (kg/h)} & \textbf{$\mathrm{CH_4}$ Power (kW)} & \textbf{Surplus (kW)} & \textbf{Credit (\$/yr)} \\
+    \midrule
+    Open-Flame Heater ($\mathrm{H_2}$ plant)             & 8,914.56 & ---    & ---      & ---    & --- \\
+    Open-Flame Heater ($\mathrm{NH_3}$ module)$^\dagger$ & 10.44    & ---    & ---      & ---    & --- \\
+    \midrule
+    \textbf{Plant-Wide Total}$^\dagger$                  & \textbf{8,966.76} & \textbf{688.49} & \textbf{9,581.46} & \textbf{614.70} & \textbf{79,544.92} \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{4pt}
+  {\footnotesize\singlespacing $\dagger$ Per-module ammonia heater duty ($10.44\ \mathrm{kW}$) is multiplied across five modules ($52.20\ \mathrm{kW}$) in the plant-wide total.\par}
+\end{table}
+
+Because ammonia synthesis from $\mathrm{N_2}$ and $\mathrm{H_2}$ is exothermic, each packed-bed reactor releases $371.38\ \mathrm{kW}$ of reaction heat, while selective chemisorption in the $\mathrm{MgCl_2/SiO_2}$ PSA operates nearly isothermally ($-1.15\ \mathrm{kW}$ per module), requiring no external thermal input for separation (Table~\ref{tab:nh3_reactor_duty}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Exothermic Heat Duties in the Ammonia Synthesis Loop}
+  \label{tab:nh3_reactor_duty}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{14pt}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Per-Module Duty (kW)} & \textbf{Five-Module Total (kW)} \\
+    \midrule
+    Packed-Bed Reactor (\texttt{PBR})          & $-371.38$ & $-1{,}856.90$ \\
+    Pressure Swing Adsorber (\texttt{PSA})     & $-1.15$   & $-5.75$ \\
+    \midrule
+    \textbf{Total}                             & $\mathbf{-372.53}$ & $\mathbf{-1{,}862.65}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+
+% ==========================================================================
+% 4. EQUIPMENT DESIGN AND SPECIFICATIONS
+% ==========================================================================
+\section{Equipment Design and Specifications}
+
+\subsection{Materials of Construction}
+
+Supercritical water--ethanol mixtures at $3{,}500\ \mathrm{psi}$ and temperatures up to $700\,^\circ\mathrm{C}$ exhibit severe oxidative and stress-corrosion aggressiveness toward conventional carbon and stainless steels. Downstream units handling concentrated high-pressure hydrogen at elevated temperatures ($200$--$769\,^\circ\mathrm{C}$) are simultaneously susceptible to high-temperature hydrogen attack and hydrogen embrittlement. Although lower-cost nickel alloys such as Hastelloy~C-276 could service low-moisture units downstream of the flash drum and carbon steel could suffice for ambient-temperature liquid feed pumping (with ethanol-compatible elastomers), Inconel~625 was specified across all major process vessels, exchangers, heaters, reactors, and rotating machinery to ensure uniform metallurgical integrity, corrosion immunity against moisture carryover, and a 20-year operating life.
+
+\subsection{Hydrogen Production Unit Operations}
+
+The hydrogen production train comprises one high-pressure feed pump, two countercurrent shell-and-tube heat exchangers, one methane-fired heater, one tubular plug-flow reformer, one flash drum, four activated-carbon adsorption columns arranged as two parallel PSA pairs, and three identical gas compressors:
+\begin{itemize}
+  \item \textbf{Feed Pump (\texttt{PUMP1}):} Pressurizes mixed ethanol and deionized water to $3{,}500\ \mathrm{psi}$ ($\Delta P \ge 3{,}435.32\ \mathrm{psi}$), requiring $263.3\ \mathrm{kW}$ of brake power in Aspen Plus V9.
+  \item \textbf{Heat Exchanger 1 (\texttt{HEATX1}):} Countercurrent shell-and-tube exchanger ($A = 33.68\ \mathrm{m^2}$) transferring $7{,}304$--$10{,}692.7\ \mathrm{kW}$ between hot supercritical reformer effluent and cold high-pressure feed.
+  \item \textbf{Heat Exchanger 2 (\texttt{HEATX2}):} Countercurrent shell-and-tube cooler ($A = 80.44\ \mathrm{m^2}$) rejecting $5{,}486.82$--$6{,}905.13\ \mathrm{kW}$ to $75\ \mathrm{psi}$ cooling water across a $3{,}425\ \mathrm{psi}$ shell-to-tube differential.
+  \item \textbf{Open-Flame Heater (\texttt{OFHEATER}):} Methane-fired radiant/convective heater ($Q = 8{,}914.56\ \mathrm{kW}$) bringing supercritical feed from $343\,^\circ\mathrm{C}$ to $700\,^\circ\mathrm{C}$ at $3{,}500\ \mathrm{psi}$.
+  \item \textbf{Plug-Flow Reformer (\texttt{REFORM}):} High-pressure Inconel~625 tubular reactor operating at $700\,^\circ\mathrm{C}$ and $3{,}500\ \mathrm{psi}$. Consolidating an initial two-reactor concept into a single longer vessel yielded a cost-optimized mechanical sizing of $41\ \mathrm{ft}$ ($12.5\ \mathrm{m}$; $15.5\ \mathrm{m}$ kinetic plug-flow simulation basis at $0.025\ \mathrm{m}$ tube diameter) and $10\ \mathrm{in}$ ($0.254\ \mathrm{m}$) shell diameter.
+  \item \textbf{Flash Drum (\texttt{FLASH1}):} Vapor--liquid separator operating at $50\,^\circ\mathrm{C}$ and $325$--$340\ \mathrm{psi}$ design pressure, with a bare vessel mass of $22{,}997\ \mathrm{kg}$.
+  \item \textbf{Pressure Swing Adsorbers (\texttt{PSA1} and \texttt{PSA2}):} Dual parallel activated-carbon columns designed around a $100\ \mathrm{s}$ feed cycle and $0.5\ \mathrm{m}$ internal diameter. Based on solute wave-front lengths of $3.0\ \mathrm{m}$ ($\mathrm{CH_4}$ removal in \texttt{PSA1}) and $3.3\ \mathrm{m}$ ($\mathrm{CO_2}$ removal in \texttt{PSA2}), vessel heights were set to $4.0\ \mathrm{m}$ and $5.0\ \mathrm{m}$, respectively, providing conservative breakthrough margins (see Appendix~\ref{app:calcs}).
+  \item \textbf{Compressors 1, 2, and 3 (\texttt{COMP1}--\texttt{COMP3}):} Standardized to the most demanding stage duty ($282.6\ \mathrm{kW}$ brake power each; maximum discharge temperature up to $769\,^\circ\mathrm{C}$) to simplify sparing and maintenance.
+\end{itemize}
+
+\subsection{Ammonia Synthesis Module Unit Operations}
+
+Each of the five parallel ammonia modules comprises a commercial nitrogen generator, two pressurization units, a methane-fired trim heater, a catalytic packed-bed reactor, two water-cooled heat exchangers, and a dual-bed halide-sorbent PSA. Table~\ref{tab:nh3_spec_summary} consolidates the stream flow rates, fluid phases, mechanical and thermal design parameters, and utility assignments from the individual module equipment specification sheets.
+
+% Note: Consolidated sparse 29-row Equipment Specification Sheets (original Tables 8-14) into a single
+% dense engineering schedule, and corrected original Table 13's internal title from "Reformer" to "PBR".
+\begin{table}[!htbp]
+  \centering
+  \caption{Consolidated Equipment Specification Schedule per Ammonia Synthesis Module}
+  \label{tab:nh3_spec_summary}
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{1.15in}L{1.25in}L{1.45in}Y L{0.72in}@{}}
+    \toprule
+    \textbf{Unit (PFD Tag)} & \textbf{Function} & \textbf{Process Stream (kg/h)} & \textbf{Design Specifications} & \textbf{Utility} \\
+    \midrule
+    Recycle Compressor (\texttt{COMPRESS}) & Compress fresh + recycle syngas &
+      $\mathrm{N_2}$: 387.50 (V)\newline
+      $\mathrm{H_2}$: 100.02 (V)\newline
+      $\mathrm{NH_3}$: 4.33 (V) &
+      Inconel 625; $\Delta P = 15\ \mathrm{bar}$; $T_{\mathrm{in}} = 200\,^\circ\mathrm{C}$; $W_b = 31.56\ \mathrm{kW}$; continuous &
+      Electricity \\
+    \addlinespace[3pt]
+    Open-Flame Heater (\texttt{HEATER}) & Preheat loop feed to reaction $T$ &
+      $\mathrm{N_2}$: 387.50 (V)\newline
+      $\mathrm{H_2}$: 100.02 (V)\newline
+      $\mathrm{NH_3}$: 4.33 (V) &
+      Inconel 625; $P = 20.29\ \mathrm{bar}$; $T_{\mathrm{in}} = 380.13\,^\circ\mathrm{C}$, $T_{\mathrm{out}} = 400\,^\circ\mathrm{C}$; $Q = 10.44\ \mathrm{kW}$ &
+      Methane ($\mathrm{CH_4}$) \\
+    \addlinespace[3pt]
+    Packed-Bed Reactor (\texttt{PBR}) & Catalytic $\mathrm{NH_3}$ synthesis &
+      \textit{In:} 100.02 $\mathrm{H_2}$, 387.50 $\mathrm{N_2}$, 4.33 $\mathrm{NH_3}$\newline
+      \textit{Out:} 23.05 $\mathrm{H_2}$, 31.00 $\mathrm{N_2}$, 437.80 $\mathrm{NH_3}$ &
+      Inconel 625; $L = 18.46\ \mathrm{m}$, $D = 0.50\ \mathrm{m}$ ($V = 3.62\ \mathrm{m^3}$); wurtzite $\mathrm{Fe}$ catalyst ($6{,}522.75\ \mathrm{kg}$); $400\,^\circ\mathrm{C}$, $20.29\ \mathrm{bar}$ ($\Delta P = 1.1\ \mathrm{bar}$); recycle ratio $= 12.7$; $12.5\%$ pass / $92\%$ overall conv. &
+      Exothermic ($-371.38\ \mathrm{kW}$) \\
+    \addlinespace[3pt]
+    Heat Exchanger 1 (\texttt{HEATX1}) & Cool reactor effluent prior to PSA &
+      $\mathrm{NH_3}$: 437.79 (V)\newline
+      $\mathrm{H_2}$: 22.82 (V)\newline
+      $\mathrm{N_2}$: 30.69 (V) &
+      Inconel 625; $A = 0.394\ \mathrm{m^2}$; $Q = 0.3075\ \mathrm{GJ/h}$ ($85.41\ \mathrm{kW}$); continuous &
+      Cooling water \\
+    \addlinespace[3pt]
+    Pressure Swing Adsorber (\texttt{PSA}) & Separate $\mathrm{NH_3}$ from $\mathrm{N_2/H_2}$ recycle &
+      $\mathrm{NH_3}$: 437.80 (V)\newline
+      $\mathrm{H_2}$: 23.05 (V)\newline
+      $\mathrm{N_2}$: 31.00 (V) &
+      Inconel 625; dual parallel beds ($H = 4.0\ \mathrm{m}$, $D = 0.50\ \mathrm{m}$); $1{,}968\ \mathrm{kg}$ of $40\%\ \mathrm{MgCl_2}/60\%\ \mathrm{SiO_2}$ packing &
+      Pressure swing \\
+    \addlinespace[3pt]
+    Product Compressor / Pump (\texttt{B3}) & Pressurize desorbed $\mathrm{NH_3}$ to $200\ \mathrm{psi}$ &
+      $\mathrm{NH_3}$: 433.42\newline
+      $\mathrm{H_2}$: 0.23\newline
+      $\mathrm{N_2}$: 0.31 &
+      Inconel 625; $P_{\mathrm{out}} = 200\ \mathrm{psia}$ ($\Delta P = 7.7\ \mathrm{bar}$); $T = 200$--$313\,^\circ\mathrm{C}$; $W_b = 37.08\ \mathrm{kW}$ &
+      Electricity \\
+    \addlinespace[3pt]
+    Heat Exchanger 2 (\texttt{HEATX2}) & Condense $\mathrm{NH_3}$ product to liquid &
+      $\mathrm{NH_3}$: 433.42\newline
+      $\mathrm{H_2}$: 0.23\newline
+      $\mathrm{N_2}$: 0.31 &
+      Inconel 625; $A = 40.174\ \mathrm{m^2}$; $Q = 0.6987\ \mathrm{GJ/h}$ ($194.08\ \mathrm{kW}$); continuous &
+      Cooling water \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{All quantities are per single module. V denotes vapor phase. Nitrogen make-up is supplied per module by a commercial nitrogen generator rated up to $20\ \mathrm{L/min}$ ($8.735\ \mathrm{L/min}$ operating point).}
+\end{table}
+
+\FloatBarrier
+
+% ==========================================================================
+% 5. SAFETY, HEALTH, AND ENVIRONMENTAL CONSIDERATIONS
+% ==========================================================================
+\section{Safety, Health, and Environmental Considerations}
+
+\subsection{Chemical, Thermal, and Mechanical Process Hazards}
+
+Process safety risks arise from hazardous chemical inventories, supercritical pressures and temperatures, open-flame combustion, and high-speed rotating equipment:
+\begin{itemize}
+  \item \textbf{Flammability and Autoignition:} Both hydrogen and methane are Globally Harmonized System (GHS) Category~1 extremely flammable gases. Synthesis loop operating temperatures ($400\,^\circ\mathrm{C}$) are maintained safely below the autoignition temperature of hydrogen ($\sim 500$--$585\,^\circ\mathrm{C}$) to mitigate ignition hazards in the event of air ingress or high-pressure flange leakage. Fired heaters (\texttt{OFHEATER} and \texttt{HEATER}) incorporate flame containment and burner management interlocks.
+  \item \textbf{Asphyxiation and Acute Toxicity:} Nitrogen and methane act as simple asphyxiants capable of displacing ambient oxygen in enclosed spaces, requiring continuous forced ventilation and gas-detection monitoring. Anhydrous ammonia is acutely toxic upon inhalation, severely corrosive to skin, and capable of causing permanent ocular damage; full personal protective equipment (PPE), eyewash/safety showers, and respiratory protection are mandatory during sampling and maintenance.
+  \item \textbf{Overpressure and Mechanical Integrity:} Supercritical reforming operates at $3{,}500\ \mathrm{psi}$ and $700\,^\circ\mathrm{C}$. Redundant fail-open and fail-closed pressure-relief valves and emergency depressurization headers are integrated throughout high-pressure sections to prevent vessel rupture, complemented by Inconel~625 construction against supercritical water corrosion and hydrogen embrittlement. Strict lockout/tagout and machine-guarding protocols govern maintenance on high-pressure pumps and compressors.
+\end{itemize}
+
+\subsection{Environmental Controls and Plant Siting}
+
+Because anhydrous and aqueous ammonia pose both acute and chronic hazards to aquatic ecosystems, zero-discharge containment dikes and effluent monitoring are required to prevent accidental surface-water release. In normal operation, flash-drum aqueous bottoms contain only trace ethanol (owing to high single-pass reformer conversion without liquid recycle) and qualify for municipal wastewater treatment, while concentrated $\mathrm{CO_2}$ from \texttt{PSA2} is transferred to a licensed off-site disposal/sequestration provider rather than vented directly without accounting.
+
+Because fuel-grade ethanol feedstock is derived predominantly from corn fermentation, siting the facility in the U.S. Midwest Corn Belt—specifically Indiana, Illinois, Iowa, Missouri, Nebraska, or Kansas—minimizes ethanol transportation distance, freight cost, and supply-chain emissions while placing liquid ammonia production directly adjacent to peak agricultural fertilizer demand.
+
+% ==========================================================================
+% 6. TECHNO-ECONOMIC ANALYSIS
+% ==========================================================================
+\section{Techno-Economic Analysis}
+
+\subsection{Purchased Equipment Cost Summary}
+
+Equipment purchase prices were estimated using the McGraw-Hill equipment costing correlations of Peters, Timmerhaus, and West (2003), escalating 2002 carbon-steel base costs to 2020 Inconel~625 values using appropriate alloy metallurgy factors and Chemical Engineering Plant Cost Index (CEPCI) economic indicators (\textit{Chemical Engineering}, 1999, 2020). Tables~\ref{tab:h2_equip_costs} and~\ref{tab:nh3_equip_costs} consolidate the sizing parameters and 2020 purchased costs for the hydrogen reforming plant and for a single ammonia synthesis module, respectively.
+
+% Note: Consolidated 17 individual mini-tables (original Tables 15-31) into two structured summary tables
+% and corrected copy-pasted "heater" captions on original Tables 28-31.
+\begin{table}[!htbp]
+  \centering
+  \caption{Purchased Equipment Specifications and 2020 Costs: Hydrogen Production Plant}
+  \label{tab:h2_equip_costs}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{5.5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{1.65in}c Y r@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Qty} & \textbf{Key Sizing \& Operating Basis (Inconel 625)} & \textbf{2020 Unit Cost (\$)} \\
+    \midrule
+    Feed Pump (\texttt{PUMP1})               & 1      & $W_b = 263.32\ \mathrm{kW}$; $\Delta P = 3{,}435.32\ \mathrm{psi}$; $25\,^\circ\mathrm{C}$ & 503,906.00 \\
+    Open-Flame Heater (\texttt{OFHEATER})    & 1      & $Q = 8{,}914.56\ \mathrm{kW}$; $3{,}500\ \mathrm{psi}$; $700\,^\circ\mathrm{C}$ & 2,208,612.83 \\
+    Plug-Flow Reformer (\texttt{REFORM})     & 1      & $L = 41\ \mathrm{ft}$, $D = 10\ \mathrm{in}$; $3{,}500\ \mathrm{psi}$; $700\,^\circ\mathrm{C}$ & 241,817.00 \\
+    Heat Exchanger 1 (\texttt{HEATX1})       & 1      & $A = 33.68\ \mathrm{m^2}$; $Q = 10{,}692.7\ \mathrm{kW}$ (integrated) & 38,672.00 \\
+    Heat Exchanger 2 (\texttt{HEATX2})       & 1      & $A = 80.44\ \mathrm{m^2}$; $Q = 5{,}486.82\ \mathrm{kW}$ & 90,812.00 \\
+    Flash Drum (\texttt{FLASH1})             & 1      & $325\ \mathrm{psi}$; $50\,^\circ\mathrm{C}$; vessel mass $= 22{,}997\ \mathrm{kg}$ & 379,815.07 \\
+    Compressors (\texttt{COMP1}--\texttt{3}) & 3      & $W_b = 282.59\ \mathrm{kW}$ each; up to $3{,}500\ \mathrm{psi}$, $769\,^\circ\mathrm{C}$ & 1,939,216.84 \\
+    PSA 1 (\texttt{PSA1}, $\mathrm{CH_4}$)   & 1 pair & $H = 4\ \mathrm{m}$, $D = 0.5\ \mathrm{m}$; $273.8\,^\circ\mathrm{C}$; $\$64{,}370 + \$800$ carbon & 65,170.00 \\
+    PSA 2 (\texttt{PSA2}, $\mathrm{CO_2}$)   & 1 pair & $H = 5\ \mathrm{m}$, $D = 0.5\ \mathrm{m}$; $496.6\,^\circ\mathrm{C}$; $\$80{,}461 + \$1{,}000$ carbon & 81,262.00 \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{Compressor unit cost ($\$1{,}939{,}216.84$) applies to each of the three identical compressors ($\$5{,}817{,}650.52$ for three units). \texttt{PSA2} total reflects the reported module estimate of $\$81{,}262$.}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Purchased Equipment Specifications and 2020 Costs: Ammonia Synthesis Module}
+  \label{tab:nh3_equip_costs}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{5.5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{1.65in}c Y r@{}}
+    \toprule
+    \textbf{Equipment Unit (Per Module)} & \textbf{Qty} & \textbf{Key Sizing \& Operating Basis (Inconel 625)} & \textbf{2020 Unit Cost (\$)} \\
+    \midrule
+    Nitrogen Generator                       & 1 & Commercial package; $8.735\ \mathrm{L/min}$ ($20\ \mathrm{L/min}$ max) & 25,000.00 \\
+    Compressor 1 (\texttt{COMPRESS})         & 1 & $W_b = 31.56\ \mathrm{kW}$; $\Delta P = 15\ \mathrm{bar}$; $200\,^\circ\mathrm{C}$ & 95,687.00 \\
+    Compressor 2 / Pump (\texttt{B3})        & 1 & $W_b = 37.08\ \mathrm{kW}$; $\Delta P = 7.7\ \mathrm{bar}$; $200\,^\circ\mathrm{C}$ & 112,423.00 \\
+    Open-Flame Heater (\texttt{HEATER})      & 1 & $Q = 10.44\ \mathrm{kW}$; $380.13 \rightarrow 400\,^\circ\mathrm{C}$; $20.29\ \mathrm{bar}$ & 261,499.14 \\
+    Packed-Bed Reactor (\texttt{PBR})        & 1 & $L = 18.46\ \mathrm{m}$, $D = 0.5\ \mathrm{m}$; includes $\$101{,}102.63$ catalyst & 199,634.00 \\
+    Heat Exchanger 1 (\texttt{HEATX1})       & 1 & $A = 0.3935\ \mathrm{m^2}$; $Q = 0.3075\ \mathrm{GJ/h}$ & 4,191.00 \\
+    Heat Exchanger 2 (\texttt{HEATX2})       & 1 & $A = 40.1739\ \mathrm{m^2}$; $Q = 0.6987\ \mathrm{GJ/h}$ & 19,896.00 \\
+    PSA Column (\texttt{PSA})                & 2 & $H = 4\ \mathrm{m}$, $D = 0.5\ \mathrm{m}$; $\$32{,}185$ vessel $+\ \$5{,}076.22$ sorbent & 37,261.22 \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textbf{Total Plant-Wide Purchased Equipment ($E'$, $\mathrm{H_2}$ Plant $+$ 5 $\mathrm{NH_3}$ Modules)}} & \textbf{12,684,580.00} \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{To reach the nominal $50\ \mathrm{ton/day}$ capacity, five ammonia modules are installed, with each subsequent module after the first discounted to $80\%$ of initial module cost due to modular replication economies.}
+\end{table}
+
+\subsection{Fixed and Total Capital Investment}
+
+Direct, indirect, and working capital expenditures were estimated via standard ratio-factor multipliers applied to delivered equipment cost (Peters et al., 2003; Towler \& Sinnott, 2013), as consolidated in Table~\ref{tab:capital_investment}. Starting from a purchased equipment subtotal of $E' = \$12.684\ \mathrm{million}$ and delivered equipment subtotal of $\$13.262\ \mathrm{million}$, installed direct plant costs reach $\$47.742\ \mathrm{million}$ and indirect engineering, construction, legal, contractor, and contingency costs add $\$19.097\ \mathrm{million}$, yielding a fixed capital investment (FCI) of $\$66.838\ \mathrm{million}$. Including $\$11.803\ \mathrm{million}$ in working capital ($0.89$ factor) brings the total capital investment (TCI) to $\$78.641\ \mathrm{million}$.
+
+% Note: Combined original Tables 32 & 33, corrected erroneous "M$/yr" column header on one-time capital
+% investment items to "$M" (millions of USD), and aligned Total Capital Investment properly in the cost column.
+\begin{table}[!htbp]
+  \centering
+  \caption{Fixed and Total Capital Investment Summary}
+  \label{tab:capital_investment}
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{12pt}
+  \small
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    \textbf{Capital Cost Category} & \textbf{Ratio Factor} & \textbf{Cost (\$M)} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{\textbf{Direct Capital Costs}}} \\
+    \hspace{0.8em}Purchased equipment ($E'$)                       & ---  & 12.684 \\
+    \hspace{0.8em}Delivery (fraction of $E'$)                      & 0.10 & 1.206 \\
+    \hspace{0.8em}\textit{Subtotal: Delivered equipment}           & ---  & \textit{13.262} \\
+    \hspace{0.8em}Purchased equipment installation                 & 0.47 & 6.233 \\
+    \hspace{0.8em}Instrumentation and controls (installed)         & 0.36 & 4.774 \\
+    \hspace{0.8em}Piping (installed)                               & 0.68 & 9.018 \\
+    \hspace{0.8em}Electrical systems (installed)                   & 0.11 & 1.459 \\
+    \hspace{0.8em}Buildings (including services)                   & 0.18 & 2.387 \\
+    \hspace{0.8em}Yard improvements                                & 0.10 & 1.326 \\
+    \hspace{0.8em}Service facilities (installed)                   & 0.70 & 9.283 \\
+    \textbf{Total Direct Costs}                                    & \textbf{2.60} & \textbf{47.742} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{\textbf{Indirect Capital Costs}}} \\
+    \hspace{0.8em}Engineering and supervision                      & 0.33 & 4.376 \\
+    \hspace{0.8em}Construction expenses                            & 0.41 & 5.437 \\
+    \hspace{0.8em}Legal expenses                                   & 0.04 & 0.530 \\
+    \hspace{0.8em}Contractor's fee                                 & 0.22 & 2.918 \\
+    \hspace{0.8em}Contingency                                      & 0.44 & 5.835 \\
+    \textbf{Total Indirect Costs}                                  & \textbf{1.44} & \textbf{19.097} \\
+    \midrule
+    \textbf{Fixed Capital Investment (FCI)}                        & ---  & \textbf{66.838} \\
+    Working capital                                                & 0.89 & 11.803 \\
+    \midrule
+    \textbf{Total Capital Investment (TCI)}                        & ---  & \textbf{78.641} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Installation, direct, indirect, and working-capital factors are applied to the $\$13.262\ \mathrm{million}$ delivered-equipment basis.}
+\end{table}
+
+\subsection{Annual Manufacturing Costs}
+
+Steady-state annual manufacturing costs ($8{,}760\ \mathrm{h/yr}$, excluding capital recovery and plant overhead) comprise raw-material feedstocks, net utilities, waste treatment/disposal, and operating labor:
+\begin{itemize}
+  \item \textbf{Feedstocks:} Evaluated at $780\ \mathrm{kmol/h}$ deionized water ($\$0.001/\mathrm{kg}$, or $\$123{,}092.90/\mathrm{yr}$) and $77.4\ \mathrm{kmol/h}$ of $98\%$ ethanol ($\$1.33/\mathrm{gal}$, or $\$13{,}688{,}897.75/\mathrm{yr}$; tabulated feedstock subtotal $\$13{,}689{,}234/\mathrm{yr}$). Because deionized water represents $<1\%$ of feedstock expenditure, installing wastewater purification and recycle equipment is uneconomical compared to once-through water feed. Nitrogen feedstock cost is captured directly in the electrical load of the air-separation unit.
+  \item \textbf{Utilities and Waste Disposal:} Net electrical and cooling-water utilities total $\$707{,}192/\mathrm{yr}$ (with fuel gas fully offset by reformed methane). Flash-drum bottoms disposal ($3{,}765.2\ \mathrm{gal/h}$ to municipal sewer at $\$0.005513/\mathrm{gal}$) costs $\$181{,}841/\mathrm{yr}$, and off-site $\mathrm{CO_2}$ disposal ($99.6\ \mathrm{kmol/h}$ at $\$20/\mathrm{ton}$) adds $\$768{,}511/\mathrm{yr}$.
+  \item \textbf{Operating Labor:} Continuous 24/7 staffing requires three daily shifts with 4 operators assigned to the hydrogen plant and 2 operators per ammonia module ($10$ operators across five modules, or $14$ operators/shift total). At a Corn Belt entry-level operator base salary of $\$40{,}000/\mathrm{yr}$, multiplied by $1.40$ for weekend/relief coverage and $1.25$ for supervisory labor, annual operating labor totals $\$3{,}458{,}000/\mathrm{yr}$ (Table~\ref{tab:labor_cost}). Notably, staffing five separate modules accounts for $60.7\%$ ($\$2{,}100{,}000/\mathrm{yr}$) of total labor cost, indicating that a single-train ammonia synthesis loop could substantially reduce long-term operating expenses despite higher single-vessel fabrication cost.
+\end{itemize}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Annual Operating Labor Cost Breakdown}
+  \label{tab:labor_cost}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{6pt}
+  \footnotesize
+  \begin{tabular}{@{}cccrrrr@{}}
+    \toprule
+    \textbf{Shifts} & \textbf{$\mathrm{H_2}$ Staff} & \textbf{$\mathrm{NH_3}$ Staff} & \textbf{Base Salary (\$/yr)} & \textbf{$\mathrm{H_2}$ Labor (\$/yr)} & \textbf{$\mathrm{NH_3}$ Labor (\$/yr)} & \textbf{Total Labor (\$/yr)} \\
+    \midrule
+    3 & 4 & 10 & 40,000 & 1,358,000 & 2,100,000 & 3,458,000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Total annual manufacturing expenditure reaches $\$18{,}804{,}778/\mathrm{yr}$ (Table~\ref{tab:mfg_costs}), of which $72.8\%$ is attributable to ethanol feedstock alone.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Summary of Annual Manufacturing Costs (Excluding Capital Charges and Overhead)}
+  \label{tab:mfg_costs}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{6.5pt}
+  \small
+  \begin{tabular}{@{}rrrrrr@{}}
+    \toprule
+    \textbf{Utilities (\$/yr)} & \textbf{Feedstock (\$/yr)} & \textbf{Sewage (\$/yr)} & \textbf{$\mathrm{CO_2}$ Disposal (\$/yr)} & \textbf{Labor (\$/yr)} & \textbf{Total (\$/yr)} \\
+    \midrule
+    707,192 & 13,689,234 & 181,841 & 768,511 & 3,458,000 & \textbf{18,804,778} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Profitability and Sensitivity Analysis}
+
+At the benchmark market price of $\$300/\mathrm{ton}$ for ammonia ($50\ \mathrm{tons/day}$ nominal sales basis) plus surplus methane credit, gross annual plant revenue is $\$5{,}246{,}515/\mathrm{yr}$. Corporate income tax ($20\%$ of positive taxable income) evaluates to $\$0/\mathrm{yr}$ due to operating losses, while local property tax and insurance ($\$676{,}666/\mathrm{yr}$) are fully offset by the 20-year Modified Accelerated Cost Recovery System (MACRS) depreciation tax credit (averaging $\$1{,}325{,}409/\mathrm{yr}$; see Appendix~\ref{app:calcs}). Including $\$3{,}358{,}896/\mathrm{yr}$ in plant overhead, the facility incurs an annual net loss of $-\$16{,}917{,}159/\mathrm{yr}$ (Table~\ref{tab:annual_profit}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Annual Revenue, Expenses, Tax Credits, and Net Profitability}
+  \label{tab:annual_profit}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{5pt}
+  \footnotesize
+  \begin{tabular}{@{}rrrrrrr@{}}
+    \toprule
+    \textbf{Gross Revenue} & \textbf{Income Tax} & \textbf{Local Tax \& Ins.} & \textbf{Avg. Depr. Credit} & \textbf{Mfg. Costs} & \textbf{Overhead} & \textbf{Net Profit} \\
+    \midrule
+    $\$5{,}246{,}515$ & $\$0$ & $\$676{,}666$ & $\$1{,}325{,}409$ & $\$18{,}804{,}778$ & $\$3{,}358{,}896$ & \cellcolor{deficitred}$-\$16{,}917{,}159$ \\
+    \bottomrule
+  \end{tabular}
+  \fignote{All figures are in USD/yr. Because annual depreciation credits exceed local tax and insurance and cannot generate negative tax payouts, net tax liability is zero.}
+\end{table}
+
+Because negative annual cash flows can never recover capital, a goal-seek sensitivity analysis was conducted to identify the break-even ammonia selling price required to achieve the target $8\%$ rate of return (ROR) over a 20-year project horizon on the $\$78.641\ \mathrm{million}$ TCI—corresponding to a cumulative 20-year compounded profit target of $\$84{,}932{,}000$ at a $6\%$ annual interest rate (Table~\ref{tab:sensitivity}). At the baseline ethanol cost of $\$1.33/\mathrm{gal}$, ammonia would need to sell at $\$1{,}293.12/\mathrm{ton}$ ($4.31\times$ the $\$300/\mathrm{ton}$ market benchmark). Lowering ethanol feedstock cost to $\$1.18/\mathrm{gal}$ reduces the required ammonia price only marginally to $\$1{,}203.48/\mathrm{ton}$ ($4.01\times$ market). Even under the hypothetical limiting bound of free ethanol feedstock ($\$0.00/\mathrm{gal}$), the required selling price remains $\$498.33/\mathrm{ton}$ ($1.66\times$ market), proving that both ethanol raw-material expense and high Inconel~625 capital intensity render the design economically unviable.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Sensitivity of Required Ammonia Selling Price ($8\%$ ROR over 20 Years) to Ethanol Price}
+  \label{tab:sensitivity}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{8.5pt}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Feedstock Scenario} & \textbf{Ethanol Price (\$/gal)} & \textbf{Required $\mathrm{NH_3}$ Price (\$/ton)} & \textbf{Multiple of \$300/ton} \\
+    \midrule
+    Baseline Corn-Belt Market       & 1.33 & 1,293.12 & $4.31\times$ \\
+    Reduced Ethanol Price           & 1.18 & 1,203.48 & $4.01\times$ \\
+    Zero-Cost Feedstock Bound       & 0.00 & 498.33   & $1.66\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+
+% ==========================================================================
+% 7. CONCLUSIONS AND RECOMMENDATIONS
+% ==========================================================================
+\section{Conclusions and Recommendations}
+
+From a purely technical standpoint, the integrated process design meets all production and purity specifications, generating $52.01\ \mathrm{metric\ tons/day}$ of liquid ammonia at $99.5\ \mathrm{wt}\%$ purity across five modular synthesis loops. Recovering methane from \texttt{PSA1} in the upstream supercritical ethanol reformer successfully fuels all fired heaters across both plants while yielding $\$79{,}545/\mathrm{yr}$ in surplus fuel revenue, and process-to-process heat recovery in \texttt{HEATX1} substantially lowers external heating and cooling duties.
+
+Should future process iterations be pursued, four engineering optimizations are recommended:
+\begin{enumerate}[leftmargin=2em,topsep=3pt,itemsep=2pt]
+  \item \textbf{Carbon Dioxide Valorization:} Off-site $\mathrm{CO_2}$ disposal costs $\$768{,}511/\mathrm{yr}$ because conventional liquefaction exceeded market resale value; adopting lower-energy $\mathrm{CO_2}$ liquefaction or co-located utilization could convert this waste liability into a revenue stream.
+  \item \textbf{Adsorbent Selection and PSA Sizing:} All PSA columns were conservatively oversized ($4$--$5\ \mathrm{m}$ bed lengths vs. $3.0$--$3.3\ \mathrm{m}$ mass-transfer wave fronts) and operated across steep pressure swings requiring three costly Inconel~625 compressors ($\$5.82\ \mathrm{million}$ combined). Trimming column design margins and selecting higher-selectivity adsorbents operating at lower regeneration pressure ratios would reduce both vessel and compression capital.
+  \item \textbf{Single-Train vs. Modular Synthesis Scaling:} Operating five parallel $10\ \mathrm{ton/day}$ ammonia modules inflates operating labor to $\$3{,}458{,}000/\mathrm{yr}$; consolidating into a single $50\ \mathrm{ton/day}$ synthesis loop should be evaluated to trade modest vessel scale-up against substantial multi-decade labor savings.
+  \item \textbf{Rigorous Reactor Kinetic Optimization:} While the ammonia PBR volume ($3.62\ \mathrm{m^3}$) was interpolated from optimal absorbent-enhanced synthesis benchmarks (Palys et al., 2018) and elongated ($L = 18.46\ \mathrm{m}$, $D = 0.50\ \mathrm{m}$) to maintain turbulent flow, detailed one-dimensional kinetic and pressure-drop modeling in Polymath is recommended prior to detailed engineering.
+\end{enumerate}
+
+Economically, however, annual manufacturing costs ($\$18{,}804{,}778/\mathrm{yr}$) and plant overhead ($\$3{,}358{,}896/\mathrm{yr}$) dwarf gross revenues ($\$5{,}246{,}515/\mathrm{yr}$), producing a net loss of $-\$16{,}917{,}159/\mathrm{yr}$ on a total capital investment of $\$78.641\ \mathrm{million}$. Because achieving a minimum $8\%$ ROR over 20 years requires more than quadrupling market ammonia prices—and remains unattainable even if ethanol feedstock were supplied free of charge—it is strongly recommended that this ethanol-reforming route not be constructed and that lower-cost renewable hydrogen feedstocks (such as water electrolysis powered by curtailed renewable electricity or biogas reforming at milder pressures) be investigated instead.
+
+\clearpage
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{apareferences}
+Economic indicators. (1999). \textit{Chemical Engineering}, \textit{106}(4), 191.
+
+Economic indicators. (2020). \textit{Chemical Engineering}, \textit{127}(3), 52.
+
+Palys, M. J., McCormick, A., Cussler, E. L., \& Daoutidis, P. (2018). Modeling and optimal design of absorbent enhanced ammonia synthesis. \textit{Processes}, \textit{6}(7), 91. \url{https://doi.org/10.3390/pr6070091}
+
+Peters, M. S., Timmerhaus, K. D., \& West, R. E. (2003). \textit{Plant design and economics for chemical engineers} (5th ed.; Equipment costs supplement). McGraw-Hill.
+
+Towler, G. P., \& Sinnott, R. K. (2013). \textit{Chemical engineering design: Principles, practice and economics of plant and process design} (2nd ed.). Butterworth-Heinemann. \url{https://doi.org/10.1016/C2009-0-64116-2}
+
+Wankat, P. C. (2013). \textit{Separation process engineering: Includes mass transfer analysis} (3rd ed.). Pearson Education.
+\end{apareferences}
+
+\clearpage
+
+% ==========================================================================
+% APPENDICES
+% ==========================================================================
+\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+
+% ==========================================================================
+% APPENDIX A: PROCESS MODELING ASSUMPTIONS
+% ==========================================================================
+\section{Process Modeling Assumptions}\label{app:assumptions}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+The steady-state simulations in Aspen Plus V9 and analytical unit-operation sizing calculations rely on the following engineering assumptions:
+\begin{itemize}
+  \item \textbf{Thermodynamic Property Packages:} The Peng--Robinson equation of state with Wong--Sandler mixing rules models high-pressure phase and chemical equilibria across the supercritical ethanol-reforming hydrogen plant; the Soave--Redlich--Kwong (SRK) equation of state models vapor--liquid behavior across the ammonia synthesis loop.
+  \item \textbf{Fluid Mixing and Flow Regime:} Gas streams remain ideally mixed within PSA vessels, and fresh synthesis gas mixes completely with the recycle stream under fully developed turbulent flow conditions.
+  \item \textbf{Adsorbent Selectivity:} Weakly held light gases ($\mathrm{H_2}$ in \texttt{PSA1} and \texttt{PSA2}; $\mathrm{H_2}$ and $\mathrm{N_2}$ in the ammonia \texttt{PSA}) exhibit negligible solid-phase adsorption ($K'_{\mathrm{weak}} \approx 0$) relative to the target heavy sorbates ($\mathrm{CH_4}$, $\mathrm{CO_2}$, and $\mathrm{NH_3}$).
+  \item \textbf{Thermal Insulation and Feed Purity:} Interconnecting process piping is well insulated with negligible ambient heat loss, and uncharacterized inlet streams are treated as pure components unless explicitly specified otherwise (e.g., $98\%$ ethanol feed).
+\end{itemize}
+
+% ==========================================================================
+% APPENDIX B: SUPPORTING ENGINEERING AND ECONOMIC CALCULATIONS
+% ==========================================================================
+\section{Supporting Engineering and Economic Calculations}\label{app:calcs}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\subsection{Utility, Feedstock, Waste Disposal, and Labor Cost Equations}
+
+Annual electrical utility cost ($C_{\mathrm{elec}}$, $\$/\mathrm{yr}$) for pumps, compressors, and the nitrogen generator is computed from shaft power $W_b$ ($\mathrm{kW}$) assuming $8{,}760\ \mathrm{h/yr}$ operation ($24\ \mathrm{h/day} \times 365\ \mathrm{day/yr}$):
+\begin{equation}\label{eq:elec_cost}
+  C_{\mathrm{elec}} = W_b \cdot 0.0663\,\frac{\text{\$}}{\mathrm{kWh}} \cdot 24\,\frac{\mathrm{h}}{\mathrm{day}} \cdot 365\,\frac{\mathrm{day}}{\mathrm{yr}}\,.
+\end{equation}
+Annual cooling-water cost ($C_{\mathrm{cw}}$, $\$/\mathrm{yr}$) is evaluated from exchanger thermal duty $Q_{\mathrm{cw}}$ ($\mathrm{kW}$):
+\begin{equation}\label{eq:cw_cost}
+  C_{\mathrm{cw}} = Q_{\mathrm{cw}} \cdot 3{,}600\,\frac{\mathrm{s}}{\mathrm{h}} \cdot 8{,}760\,\frac{\mathrm{h}}{\mathrm{yr}} \cdot 10^{-6}\,\frac{\mathrm{GJ}}{\mathrm{kJ}} \cdot 0.354\,\frac{\text{\$}}{\mathrm{GJ}}\,.
+\end{equation}
+Thermal power generated by recovered methane ($Q_{\mathrm{CH_4}}$, $\mathrm{kW}$) and annual revenue credit from surplus methane ($R_{\mathrm{CH_4}}$, $\$/\mathrm{yr}$) above total plant heater demand $Q_{\mathrm{heaters}}$ ($\mathrm{kW}$) follow
+\begin{align}
+  Q_{\mathrm{CH_4}} &= \dot{m}_{\mathrm{CH_4}} \cdot 50{,}100\,\frac{\mathrm{kJ}}{\mathrm{kg}} \cdot \frac{1}{3{,}600}\,\frac{\mathrm{h}}{\mathrm{s}}\,, \label{eq:ch4_power} \\
+  R_{\mathrm{CH_4}} &= \left(Q_{\mathrm{CH_4}} - Q_{\mathrm{heaters}}\right) \cdot \frac{0.2931}{100}\,\frac{\mathrm{Mcf}}{\mathrm{kWh}} \cdot 5.04\,\frac{\text{\$}}{\mathrm{Mcf}} \cdot 8{,}760\,\frac{\mathrm{h}}{\mathrm{yr}}\,. \label{eq:ch4_profit}
+\end{align}
+Annual raw-material costs for deionized water ($C_{\mathrm{H_2O}}$) and $98\%$ ethanol ($C_{\mathrm{EtOH}}$) from molar feed rates $\dot{n}_{\mathrm{H_2O}}$ and $\dot{n}_{\mathrm{EtOH}}$ ($\mathrm{kmol/h}$) are given by
+\begin{align}
+  C_{\mathrm{H_2O}}  &= \dot{n}_{\mathrm{H_2O}} \cdot 18.015\,\frac{\mathrm{kg}}{\mathrm{kmol}} \cdot 8{,}760\,\frac{\mathrm{h}}{\mathrm{yr}} \cdot 0.001\,\frac{\text{\$}}{\mathrm{kg}}\,, \label{eq:water_cost} \\
+  C_{\mathrm{EtOH}} &= \dot{n}_{\mathrm{EtOH}} \cdot 46\,\frac{\mathrm{kg}}{\mathrm{kmol}} \cdot 0.33\,\frac{\mathrm{gal}}{\mathrm{kg}} \cdot 8{,}760\,\frac{\mathrm{h}}{\mathrm{yr}} \cdot 1.33\,\frac{\text{\$}}{\mathrm{gal}}\,. \label{eq:etoh_cost}
+\end{align}
+Wastewater sewage cost ($C_{\mathrm{sew}}$) from volumetric flash-bottoms flow $\dot{V}_{\mathrm{w}}$ ($\mathrm{gal/h}$), off-site $\mathrm{CO_2}$ disposal cost ($C_{\mathrm{CO_2}}$) from annual mass flow $\dot{M}_{\mathrm{CO_2}}$ ($\mathrm{ton/yr}$), and total operating labor ($C_{\mathrm{labor}}$) follow
+\begin{align}
+  C_{\mathrm{sew}}   &= \dot{V}_{\mathrm{w}} \cdot 8{,}760\,\frac{\mathrm{h}}{\mathrm{yr}} \cdot 0.005513162\,\frac{\text{\$}}{\mathrm{gal}}\,, \label{eq:sew_cost} \\
+  C_{\mathrm{CO_2}}  &= \dot{M}_{\mathrm{CO_2}} \cdot 20\,\frac{\text{\$}}{\mathrm{ton}}\,, \label{eq:co2_cost} \\
+  C_{\mathrm{labor}} &= N_{\mathrm{shifts}} \cdot N_{\mathrm{emp}} \cdot S_{\mathrm{base}} \cdot 1.40 \cdot 1.25\,. \label{eq:labor_cost}
+\end{align}
+
+\subsection{Depreciation Schedule and Discounted Profitability Model}
+
+Annual gross revenue ($R_{\mathrm{gross}}$, $\$/\mathrm{yr}$) at ammonia selling price $P_{\mathrm{NH_3}}$ ($\$300/\mathrm{ton}$ baseline) and daily output $\dot{M}_{\mathrm{NH_3}}$ ($\mathrm{ton/day}$) is
+\begin{equation}\label{eq:gross_rev}
+  R_{\mathrm{gross}} = \dot{M}_{\mathrm{NH_3}} \cdot P_{\mathrm{NH_3}} \cdot 365\,\frac{\mathrm{day}}{\mathrm{yr}} + R_{\mathrm{CH_4}}\,.
+\end{equation}
+Equipment depreciation tax credits ($D_n$) follow a 20-year MACRS schedule with half-year convention (Table~\ref{tab:macrs}), yielding a 20-year mean credit of $\$1{,}325{,}408.44/\mathrm{yr}$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{MACRS 20-Year Half-Year Depreciation Rate and Annual Tax Credit Schedule}
+  \label{tab:macrs}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{9pt}
+  \small
+  \begin{tabular}{@{}ccr@{\hspace{28pt}}ccr@{}}
+    \toprule
+    \textbf{Year} & \textbf{MACRS Rate} & \textbf{Tax Credit (\$)} & \textbf{Year} & \textbf{MACRS Rate} & \textbf{Tax Credit (\$)} \\
+    \midrule
+    1  & 0.038 & 1,024,730.84 & 11 & 0.045 & 1,213,497.05 \\
+    2  & 0.072 & 1,941,595.27 & 12 & 0.045 & 1,213,497.05 \\
+    3  & 0.067 & 1,806,762.27 & 13 & 0.045 & 1,213,497.05 \\
+    4  & 0.062 & 1,671,929.26 & 14 & 0.045 & 1,213,497.05 \\
+    5  & 0.057 & 1,537,096.26 & 15 & 0.045 & 1,213,497.05 \\
+    6  & 0.053 & 1,429,229.85 & 16 & 0.045 & 1,213,497.05 \\
+    7  & 0.049 & 1,321,363.45 & 17 & 0.045 & 1,213,497.05 \\
+    8  & 0.045 & 1,213,497.05 & 18 & 0.045 & 1,213,497.05 \\
+    9  & 0.045 & 1,213,497.05 & 19 & 0.045 & 1,213,497.05 \\
+    10 & 0.045 & 1,213,497.05 & 20 & 0.045 & 1,213,497.05 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Enforcing non-negative tax liabilities so that negative operating income or excess depreciation never generates net tax payouts, annual net profit in year $n$ ($P_n$) and cumulative compounded profit ($\Pi_n$ at $6\%$ annual interest) are evaluated stepwise as
+\begin{align}
+  P_n   &= R_{\mathrm{gross}} - C_{\mathrm{mfg}} - C_{\mathrm{ovh}} - \max\!\Bigl(0,\; T_{\mathrm{local}} + \max(0, T_{\mathrm{inc},n}) - D_n\Bigr)\,, \label{eq:profit_yr} \\
+  \Pi_n &= 1.06\,\Pi_{n-1} + P_n\,, \label{eq:cum_profit}
+\end{align}
+where achieving the required $8\%$ ROR over 20 years on $\mathrm{TCI} = \$78{,}641{,}000$ corresponds to the terminal profit target
+\begin{equation}\label{eq:target_profit}
+  \Pi_{20,\min} = 1.08 \cdot \mathrm{TCI} \approx \$84{,}932{,}000\,.
+\end{equation}
+
+\subsection{Ammonia Packed-Bed Reactor Sizing}
+
+Optimal reactor volume ($V_{\mathrm{act}}$) for a total module feed rate of $F_{\mathrm{act}} = 487.5\ \mathrm{kg/h}$ was determined via linear interpolation between literature reference bounds (Palys et al., 2018), shown in Table~\ref{tab:pbr_interp}:
+\begin{equation}\label{eq:pbr_interp}
+  V_{\mathrm{act}} = V_{\mathrm{lo}} + \frac{F_{\mathrm{act}} - F_{\mathrm{lo}}}{F_{\mathrm{hi}} - F_{\mathrm{lo}}}\left(V_{\mathrm{hi}} - V_{\mathrm{lo}}\right) = 3.62375\ \mathrm{m^3}\,.
+\end{equation}
+Fixing the internal radius at $r = 0.25\ \mathrm{m}$ ($D = 0.50\ \mathrm{m}$) to maintain turbulent gas velocity and applying a bed void fraction of $\varepsilon_b = 0.40$ with catalyst bulk particle density $\rho_{\mathrm{cat}} = 3{,}000\ \mathrm{kg/m^3}$ yields reactor length $L$, solid catalyst volume $V_{\mathrm{pack}}$, and catalyst charge mass $W_{\mathrm{cat}}$:
+\begin{align}
+  L              &= \frac{V_{\mathrm{act}}}{\pi r^2} = 18.46\ \mathrm{m}\,, \label{eq:pbr_len} \\
+  V_{\mathrm{pack}} &= (1 - \varepsilon_b)\,V_{\mathrm{act}} = 0.60\,V_{\mathrm{act}} = 2.174\ \mathrm{m^3}\,, \label{eq:pbr_vpack} \\
+  W_{\mathrm{cat}}  &= \rho_{\mathrm{cat}}\,V_{\mathrm{pack}} = 6{,}522.75\ \mathrm{kg}\,. \label{eq:pbr_wcat}
+\end{align}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Linear Interpolation of Ammonia Packed-Bed Reactor Volume from Mass Throughput}
+  \label{tab:pbr_interp}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{16pt}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Parameter} & \textbf{Lower Bound} & \textbf{Design Point} & \textbf{Upper Bound} \\
+    \midrule
+    Mass Throughput, $F$ ($\mathrm{kg/h}$) & 100.00 & 487.50  & 500.00 \\
+    Reactor Volume, $V$ ($\mathrm{m^3}$)   & 0.64   & 3.62375 & 3.72 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Pressure Swing Adsorber Design Calculations}
+
+Equilibrium-theory solute-wave analysis (Wankat, 2013) was used to size \texttt{PSA1} ($\mathrm{CH_4}$ separation from $\mathrm{H_2}$), \texttt{PSA2} ($\mathrm{CO_2}$ separation from $\mathrm{H_2}$), and the ammonia synthesis \texttt{PSA} ($\mathrm{NH_3}$ separation from $\mathrm{N_2/H_2}$). For a weakly adsorbed carrier ($K'_{\mathrm{weak}} \approx 0$) and strongly adsorbed target component $i$ ($K'_i$), the selectivity parameter $\beta_{\mathrm{strong}}$, raffinate mole-fraction ratio across pressure swing $P_{\mathrm{out}}/P_{\mathrm{in}}$, interstitial solute-wave velocity $u_{s,i}$, and feed-step wave-front penetration length $L_{\mathrm{wf}}$ over cycle feed time $t_{\mathrm{feed}}$ are given by
+% Note: Corrected copy-pasted CO2 subscripts across PSA1 and Ammonia PSA equations in original .docx,
+% and corrected the solid-fraction term (1 - \varepsilon_p) matching the reported 3.0 m and 3.3 m wave fronts.
+\begin{align}
+  \beta_{\mathrm{strong}} &= \frac{\varepsilon_e + (1 - \varepsilon_e)\varepsilon_p K_{d,i} + (1 - \varepsilon_e)(1 - \varepsilon_p)\rho_s K'_{\mathrm{weak}} R T}{\varepsilon_e + (1 - \varepsilon_e)\varepsilon_p K_{d,i} + (1 - \varepsilon_e)(1 - \varepsilon_p)\rho_s K'_i R T}\,, \label{eq:psa_beta} \\[4pt]
+  \frac{y_{i,\mathrm{out}}}{y_{i,\mathrm{in}}} &= \left(\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}\right)^{\!\beta_{\mathrm{strong}} - 1}\,, \label{eq:psa_purity} \\[4pt]
+  u_{s,i} &= \frac{Q / \left(\pi D^2 / 4\right)}{\varepsilon_e + (1 - \varepsilon_e)\varepsilon_p K_{d,i} + (1 - \varepsilon_e)(1 - \varepsilon_p)\rho_s K'_i R T}\,, \label{eq:psa_vel} \\[4pt]
+  L_{\mathrm{wf}} &= u_{s,i}\,t_{\mathrm{feed}}\,, \label{eq:psa_wf}
+\end{align}
+where $R = 8.314\ \mathrm{m^3\cdot Pa/(mol\cdot K)}$ and $\rho_s$ is expressed on a gram basis consistent with $K'_i$ in $\mathrm{mol/(Pa\cdot g)}$. Table~\ref{tab:psa_params} summarizes the physical properties, operating conditions, computed solute wave-front distances, selected column dimensions, and separation performance across all three PSA systems.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Design Parameters and Solute-Wave Sizing Results for Pressure Swing Adsorbers}
+  \label{tab:psa_params}
+  \renewcommand{\arraystretch}{1.2}
+  \setlength{\tabcolsep}{8pt}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Design Parameter} & \textbf{\texttt{PSA1} ($\mathrm{H_2}$ Plant)} & \textbf{\texttt{PSA2} ($\mathrm{H_2}$ Plant)} & \textbf{\texttt{PSA} ($\mathrm{NH_3}$ Module)} \\
+    \midrule
+    Target Adsorbate ($i$) / Carrier      & $\mathrm{CH_4}$ / $\mathrm{H_2}$ & $\mathrm{CO_2}$ / $\mathrm{H_2}$ & $\mathrm{NH_3}$ / $\mathrm{N_2, H_2}$ \\
+    Packing Material                      & Activated carbon & Activated carbon & $40\%\ \mathrm{MgCl_2}$ / $60\%\ \mathrm{SiO_2}$ \\
+    External Porosity, $\varepsilon_e$    & 0.43 & 0.43 & 0.32 \\
+    Particle Porosity, $\varepsilon_p$    & 0.336 & 0.336 & 0.60 \\
+    Size Exclusion Coeff., $K_{d,i}$      & 1.0 & 1.0 & 1.0 \\
+    Structural Density, $\rho_s$          & $2.10 \times 10^6\ \mathrm{g/m^3}$ & $2.10 \times 10^6\ \mathrm{g/m^3}$ & $2.51 \times 10^3\ \mathrm{kg/m^3}$ \\
+    Carrier $K'_{\mathrm{weak}}$ ($\mathrm{mol/(Pa\cdot g)}$) & $\approx 0$ & $\approx 0$ & $\approx 0$ \\
+    Sorbate $K'_i$ ($\mathrm{mol/(Pa\cdot g)}$) & $7.25 \times 10^{-10}$ & $6.40 \times 10^{-10}$ & $4.67 \times 10^{-1}$ \\
+    Operating Temperature, $T$ ($\mathrm{K}$) & 496 & 496 & 479 \\
+    Adsorption Pressure, $P_{\mathrm{in}}$ ($\mathrm{psi}$) & 3,500 & 3,500 & 290 \\
+    Desorption Pressure, $P_{\mathrm{out}}$ ($\mathrm{psi}$) & 100 & 100 & 72 \\
+    Volumetric Flow Rate, $Q$ ($\mathrm{m^3/s}$) & 0.01761 & 0.01761 & 0.01990 \\
+    Column Diameter, $D$ ($\mathrm{m}$)   & 0.50 & 0.50 & 0.50 \\
+    Calculated Wave Front, $L_{\mathrm{wf}}$ ($\mathrm{m}$) & 3.0 & 3.3 & 3.2 \\
+    Design Column Length, $L$ ($\mathrm{m}$) & 4.0 & 5.0 & 4.0 \\
+    Separation Performance                & $0.98\ \mathrm{mol}\%\ \mathrm{CH_4}$ out & $0.87\ \mathrm{mol}\%\ \mathrm{CO_2}$ out & $99.5\ \mathrm{wt}\%\ \mathrm{NH_3}$ product \\
+    \bottomrule
+  \end{tabular}
+  \fignote{In the source spreadsheet, activated-carbon $\rho_s = 2{,}100\ \mathrm{kg/m^3}$ was entered as $2.10 \times 10^6\ \mathrm{g/m^3}$ to match $K'_i$ in $\mathrm{mol/(Pa\cdot g)}$ over a $100\ \mathrm{s}$ feed cycle. Original text typos identifying \texttt{PSA2} raffinate as methane ($0.87\%$) and ammonia \texttt{PSA} purity ($99.5\%$) as methane were corrected to $\mathrm{CO_2}$ and $\mathrm{NH_3}$, respectively, consistent with the process description and conclusions.}
+\end{table}
+
+\end{document}
